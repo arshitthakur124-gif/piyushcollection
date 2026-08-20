@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Men's Fashion Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* NAVBAR */
+header{
+    background:#111;
+    color:white;
+    padding:18px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+nav a:hover{
+    color:#ffd000;
+}
+
+.cart-icon{
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* HERO */
+.hero{
+    height:550px;
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.hero button{
+    padding:14px 30px;
+    border:0;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* SEARCH */
+.search-box{
+    padding:35px 6%;
+    text-align:center;
+    background:white;
+}
+
+.search-box input{
+    width:70%;
+    max-width:600px;
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+/* SECTION */
+section{
+    padding:60px 6%;
+}
+
+.title{
+    text-align:center;
+    font-size:35px;
+    margin-bottom:35px;
+}
+
+/* CATEGORIES */
+.categories{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.category{
+    background:white;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.12);
+    overflow:hidden;
+}
+
+.category img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.category h3{
+    margin:15px;
+}
+
+.category button{
+    background:#111;
+    color:white;
+    border:0;
+    padding:10px 20px;
+    margin-bottom:20px;
+    cursor:pointer;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.product{
+    background:white;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.12);
+    overflow:hidden;
+    position:relative;
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-7px);
+}
+
+.product img{
+    width:100%;
+    height:330px;
+    object-fit:cover;
+}
+
+.product h3{
+    margin:15px 5px 8px;
+}
+
+.price{
+    color:#e63946;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.product button{
+    padding:11px 22px;
+    background:#111;
+    color:white;
+    border:0;
+    border-radius:4px;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+.product button:hover{
+    background:#ffd000;
+    color:#111;
+}
+
+.wishlist{
+    position:absolute;
+    right:12px;
+    top:12px;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:0;
+    background:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.wishlist.active{
+    color:red;
+}
+
+/* OFFER */
+.offer{
+    background:#111;
+    color:white;
+    text-align:center;
+}
+
+.offer h2{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.offer p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.offer button{
+    padding:13px 30px;
+    border:0;
+    background:#ffd000;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* CART */
+.cart-panel{
+    position:fixed;
+    right:-400px;
+    top:0;
+    width:350px;
+    height:100vh;
+    background:white;
+    z-index:2000;
+    box-shadow:-5px 0 20px rgba(0,0,0,.3);
+    padding:25px;
+    transition:.3s;
+    overflow-y:auto;
+}
+
+.cart-panel.open{
+    right:0;
+}
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.close-cart{
+    font-size:25px;
+    cursor:pointer;
+}
+
+.cart-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border-bottom:1px solid #ddd;
+    padding:12px 0;
+}
+
+.cart-item img{
+    width:60px;
+    height:70px;
+    object-fit:cover;
+}
+
+.cart-item-info{
+    flex:1;
+}
+
+.cart-item-info h4{
+    font-size:14px;
+}
+
+.cart-item-info p{
+    color:#e63946;
+    margin-top:5px;
+}
+
+.remove-btn{
+    border:0;
+    background:#e63946;
+    color:white;
+    padding:5px 8px;
+    cursor:pointer;
+}
+
+.cart-total{
+    margin-top:25px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.checkout{
+    width:100%;
+    padding:13px;
+    background:#111;
+    color:white;
+    border:0;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    background:#080808;
+    color:white;
+    text-align:center;
+    padding:35px;
+}
+
+footer h2{
+    margin-bottom:10px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .categories,
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+}
+
+@media(max-width:550px){
+
+    .categories,
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        height:450px;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .search-box input{
+        width:100%;
+    }
+
+    .cart-panel{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+
+    <div class="logo">
+        MEN'S FASHION
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tshirts">T-Shirts</a>
+        <a href="#shirts">Shirts</a>
+        <a href="#jeans">Jeans</a>
+        <a href="#jackets">Jackets</a>
+    </nav>
+
+    <div class="cart-icon" onclick="openCart()">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div>
+        <h1>MEN'S FASHION</h1>
+        <p>Stylish Clothes For Modern Men</p>
+
+        <button onclick="scrollToProducts()">
+            SHOP NOW
+        </button>
+    </div>
+
+</section>
+
+
+<!-- SEARCH -->
+<div class="search-box">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search men's clothes..."
+        onkeyup="searchProducts()"
+    >
+
+</div>
+
+
+<!-- CATEGORIES -->
+<section>
+
+    <h2 class="title">
+        Shop By Category
+    </h2>
+
+    <div class="categories">
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80">
+            <h3>T-Shirts</h3>
+            <button onclick="goTo('tshirts')">Shop Now</button>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80">
+            <h3>Shirts</h3>
+            <button onclick="goTo('shirts')">Shop Now</button>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80">
+            <h3>Jeans</h3>
+            <button onclick="goTo('jeans')">Shop Now</button>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80">
+            <h3>Jackets</h3>
+            <button onclick="goTo('jackets')">Shop Now</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- T-SHIRTS -->
+<section id="tshirts">
+
+    <h2 class="title">Men's T-Shirts</h2>
+
+    <div class="products">
+
+        <div class="product" data-name="Black T Shirt">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Classic Black T-Shirt</h3>
+
+            <div class="price">₹599</div>
+
+            <button onclick="addToCart('Classic Black T-Shirt',599,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="White Cotton T Shirt">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=80">
+
+            <h3>White Cotton T-Shirt</h3>
+
+            <div class="price">₹649</div>
+
+            <button onclick="addToCart('White Cotton T-Shirt',649,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Oversized T Shirt">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Oversized T-Shirt</h3>
+
+            <div class="price">₹799</div>
+
+            <button onclick="addToCart('Oversized T-Shirt',799,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Printed T Shirt">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f37f3843?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Printed T-Shirt</h3>
+
+            <div class="price">₹699</div>
+
+            <button onclick="addToCart('Printed T-Shirt',699,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SHIRTS -->
+<section id="shirts">
+
+    <h2 class="title">Men's Shirts</h2>
+
+    <div class="products">
+
+        <div class="product" data-name="Blue Casual Shirt">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Casual Blue Shirt</h3>
+
+            <div class="price">₹999</div>
+
+            <button onclick="addToCart('Casual Blue Shirt',999,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="White Formal Shirt">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=700&q=80">
+
+            <h3>White Formal Shirt</h3>
+
+            <div class="price">₹1199</div>
+
+            <button onclick="addToCart('White Formal Shirt',1199,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Checked Shirt">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Checked Shirt</h3>
+
+            <div class="price">₹899</div>
+
+            <button onclick="addToCart('Checked Shirt',899,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Black Casual Shirt">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Black Casual Shirt</h3>
+
+            <div class="price">₹1099</div>
+
+            <button onclick="addToCart('Black Casual Shirt',1099,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JEANS -->
+<section id="jeans">
+
+    <h2 class="title">Men's Jeans</h2>
+
+    <div class="products">
+
+        <div class="product" data-name="Blue Regular Jeans">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Blue Regular Jeans</h3>
+
+            <div class="price">₹1299</div>
+
+            <button onclick="addToCart('Blue Regular Jeans',1299,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Black Slim Jeans">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Black Slim Jeans</h3>
+
+            <div class="price">₹1399</div>
+
+            <button onclick="addToCart('Black Slim Jeans',1399,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Dark Blue Jeans">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Dark Blue Jeans</h3>
+
+            <div class="price">₹1499</div>
+
+            <button onclick="addToCart('Dark Blue Jeans',1499,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Light Blue Jeans">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Light Blue Jeans</h3>
+
+            <div class="price">₹1199</div>
+
+            <button onclick="addToCart('Light Blue Jeans',1199,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JACKETS -->
+<section id="jackets">
+
+    <h2 class="title">Men's Jackets</h2>
+
+    <div class="products">
+
+        <div class="product" data-name="Black Denim Jacket">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Black Denim Jacket</h3>
+
+            <div class="price">₹1999</div>
+
+            <button onclick="addToCart('Black Denim Jacket',1999,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Brown Jacket">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Brown Jacket</h3>
+
+            <div class="price">₹2199</div>
+
+            <button onclick="addToCart('Brown Jacket',2199,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Winter Jacket">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Winter Jacket</h3>
+
+            <div class="price">₹2499</div>
+
+            <button onclick="addToCart('Winter Jacket',2499,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+
+        <div class="product" data-name="Casual Jacket">
+
+            <button class="wishlist" onclick="wishlist(this)">♡</button>
+
+            <img src="https://images.unsplash.com/photo-1520975958225-58d7f5e6a9b6?auto=format&fit=crop&w=700&q=80">
+
+            <h3>Casual Jacket</h3>
+
+            <div class="price">₹1799</div>
+
+            <button onclick="addToCart('Casual Jacket',1799,this)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OFFER -->
+<section class="offer">
+
+    <h2>🔥 SPECIAL OFFER 🔥</h2>
+
+    <p>Get up to 40% OFF on Men's Fashion</p>
+
+    <button onclick="scrollToProducts()">
+        SHOP NOW
+    </button>
+
+</section>
+
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+
+        <h2>My Cart</h2>
+
+        <span class="close-cart" onclick="closeCart()">
+            ✕
+        </span>
+
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        Total: ₹<span id="cartTotal">0</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        Checkout
+    </button>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>MEN'S FASHION</h2>
+
+    <p>
+        © 2026 Men's Fashion Store
+    </p>
+
+</footer>
+
+
+<script>
+
+/* ================= CART ================= */
+
+let cart = [];
+
+
+/* ADD TO CART */
+
+function addToCart(name, price, button){
+
+    let product = button.parentElement;
+
+    let image = product.querySelector("img").src;
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+
+        existing.quantity++;
+
+    }else{
+
+        cart.push({
+            name:name,
+            price:price,
+            image:image,
+            quantity:1
+        });
+
+    }
+
+    updateCart();
+
+    alert(name + " added to cart!");
+
+}
+
+
+/* UPDATE CART */
+
+function updateCart(){
+
+    let cartItems = document.getElementById("cartItems");
+
+    let cartCount = document.getElementById("cartCount");
+
+    let cartTotal = document.getElementById("cartTotal");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    let count = 0;
+
+
+    cart.forEach((item,index)=>{
+
+        total += item.price * item.quantity;
+
+        count += item.quantity;
+
+
+        let div = document.createElement("div");
+
+        div.className = "cart-item";
+
+        div.innerHTML = `
+
+            <img src="${item.image}">
+
+            <div class="cart-item-info">
+
+                <h4>${item.name}</h4>
+
+                <p>₹${item.price} × ${item.quantity}</p>
+
+            </div>
+
+            <button
+            class="remove-btn"
+            onclick="removeItem(${index})">
+                X
+            </button>
+
+        `;
+
+        cartItems.appendChild(div);
+
+    });
+
+
+    cartCount.innerText = count;
+
+    cartTotal.innerText = total;
+
+}
+
+
+/* REMOVE ITEM */
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    updateCart();
+
+}
+
+
+/* OPEN CART */
+
+function openCart(){
+
+    document
+    .getElementById("cartPanel")
+    .classList.add("open");
+
+}
+
+
+/* CLOSE CART */
+
+function closeCart(){
+
+    document
+    .getElementById("cartPanel")
+    .classList.remove("open");
+
+}
+
+
+/* CHECKOUT */
+
+function checkout(){
+
+    if(cart.length === 0){
+
+        alert("Your cart is empty!");
+
+        return;
+
+    }
+
+    alert(
+        "Order placed successfully! Total: ₹" +
+        document.getElementById("cartTotal").innerText
+    );
+
+    cart = [];
+
+    updateCart();
+
+    closeCart();
+
+}
+
+
+/* ================= SEARCH ================= */
+
+function searchProducts(){
+
+    let input =
+    document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+
+    let products =
+    document.querySelectorAll(".product");
+
+
+    products.forEach(product=>{
+
+        let name =
+        product
+        .getAttribute("data-name")
+        .toLowerCase();
+
+
+        if(name.includes(input)){
+
+            product.style.display = "";
+
+        }else{
+
+            product.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+/* ================= WISHLIST ================= */
+
+function wishlist(button){
+
+    button.classList.toggle("active");
+
+    if(button.classList.contains("active")){
+
+        button.innerText = "♥️";
+
+    }else{
+
+        button.innerText = "♡";
+
+    }
+
+}
+
+
+/* ================= NAVIGATION ================= */
+
+function goTo(id){
+
+    document
+    .getElementById(id)
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+function scrollToProducts(){
+
+    document
+    .getElementById("tshirts")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
